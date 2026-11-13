@@ -149,6 +149,7 @@ fun HomeScreen(
     LaunchedEffect(lifecycleOwner, uiState.selectedListId) {
         val selectedId = uiState.selectedListId ?: return@LaunchedEffect
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            viewModel.loadItems(selectedId, force = true)
             while (true) {
                 delay(5_000)
                 viewModel.loadItems(selectedId)
