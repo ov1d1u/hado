@@ -85,6 +85,9 @@ markwon-tables = { group = "io.noties.markwon", name = "ext-tables", version.ref
 androidx-appfunctions = { group = "androidx.appfunctions", name = "appfunctions", version.ref = "appfunctions" }
 androidx-appfunctions-compiler = { group = "androidx.appfunctions", name = "appfunctions-compiler", version.ref = "appfunctions" }
 
+# DashClock / Chronus extension API
+dashclock-api = { group = "com.google.android.apps.dashclock", name = "dashclock-api", version = "2.0.0" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

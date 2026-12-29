@@ -100,6 +100,44 @@
             android:name=".notifications.OverdueNotificationActionReceiver"
             android:exported="false" />
 
+        <!-- DashClock / Chronus Extension -->
+        <service
+            android:name=".dashclock.HadoDashClockExtension"
+            android:icon="@drawable/ic_dashclock_tasks"
+            android:label="@string/dashclock_extension_title"
+            android:permission="com.google.android.apps.dashclock.permission.READ_EXTENSION_DATA"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.apps.dashclock.Extension" />
+            </intent-filter>
+            <meta-data
+                android:name="protocolVersion"
+                android:value="2" />
+            <meta-data
+                android:name="worldReadable"
+                android:value="true" />
+            <meta-data
+                android:name="description"
+                android:value="@string/dashclock_extension_description" />
+            <meta-data
+                android:name="settingsActivity"
+                android:value="com.baer.hado.dashclock.DashClockSettingsActivity" />
+            <meta-data
+                android:name="settings_activity"
+                android:value="com.baer.hado.dashclock.DashClockSettingsActivity" />
+        </service>
+
+        <activity
+            android:name=".dashclock.DashClockSettingsActivity"
+            android:exported="true"
+            android:label="@string/dashclock_settings_title"
+            android:theme="@style/Theme.HAdo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- AppFunctions: lets Gemini and other system agents add tasks to HAdo (Android 16+) -->
         <service
             android:name=".ai.HadoAppFunctionService"

@@ -251,4 +251,34 @@
     <string name="cd_show_list_in_app">Diese Liste in der App anzeigen</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Aufgaben und Erinnerungen zu den To-do-Listen in HA Tasks hinzufügen.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="dashclock_extension_title">Anstehende Aufgaben</string>
+    <string name="dashclock_extension_description">Zeigt anstehende unerledigte Aufgaben aus deinen To-do-Listen an.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d anstehende Aufgabe</item>
+        <item quantity="other">%1$d anstehende Aufgaben</item>
+    </plurals>
+    <string name="dashclock_all_done">Alle Aufgaben erledigt</string>
+    <string name="dashclock_more_tasks">+%1$d weitere</string>
+    <string name="dashclock_settings_title">Einstellungen: Anstehende Aufgaben</string>
+    <string name="dashclock_settings_lists">To-do-Listen</string>
+    <string name="dashclock_settings_all_lists">Alle Listen</string>
+    <string name="dashclock_settings_hide_empty">Ausblenden wenn leer</string>
+    <string name="dashclock_settings_hide_empty_desc">Erweiterung nur anzeigen, wenn anstehende Aufgaben vorhanden sind</string>
+    <string name="dashclock_settings_include_no_due">Aufgaben ohne Fälligkeit einbeziehen</string>
+    <string name="dashclock_settings_include_no_due_desc">Unerledigte Aufgaben auch ohne festgelegtes Fälligkeitsdatum anzeigen</string>
+    <string name="dashclock_settings_show_list_name">Listennamen anzeigen</string>
+    <string name="dashclock_settings_show_list_name_desc">Listennamen neben Aufgaben anzeigen</string>
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Festlegen, welche Aufgaben die Erweiterung anzeigt</string>
+    <string name="dashclock_settings_max_items">Maximale Anzahl an Aufgaben</string>
+    <string name="dashclock_settings_days_before">Vor Fälligkeit anzeigen</string>
+    <string name="dashclock_settings_days_before_desc">Aufgaben erst anzeigen, wenn die Frist so nah ist. Überfällige Aufgaben werden immer angezeigt.</string>
+    <string name="dashclock_settings_days_any">Jederzeit</string>
+    <string name="dashclock_settings_days_same_day">Am Fälligkeitstag</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d Tag vorher</item>
+        <item quantity="other">%d Tage vorher</item>
+    </plurals>
 </resources>

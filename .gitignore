@@ -13,6 +13,7 @@ local.properties
 
 # Release signing keystore
 *.jks
+*.keystore
 
 # Play Store internal docs
 PLAY_STORE_LISTING.md

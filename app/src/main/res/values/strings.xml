@@ -101,6 +101,8 @@
     <string name="refresh_description">How often the widget fetches new data from Home Assistant</string>
     <string name="section_list_icons">List Icons</string>
     <string name="section_notifications">Notifications</string>
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Choose which tasks the extension shows</string>
     <string name="section_language">Language</string>
     <string name="label_app_language">App language</string>
     <string name="settings_language_supporting">Change the app language immediately.</string>
@@ -254,4 +256,32 @@
     <string name="cd_show_list_in_app">Show this list in the app</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Add tasks and reminders to HA Tasks to-do lists.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="dashclock_extension_title">Upcoming Tasks</string>
+    <string name="dashclock_extension_description">Displays upcoming uncompleted tasks from your to-do lists.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d upcoming task</item>
+        <item quantity="other">%1$d upcoming tasks</item>
+    </plurals>
+    <string name="dashclock_all_done">All tasks completed</string>
+    <string name="dashclock_more_tasks">+%1$d more</string>
+    <string name="dashclock_settings_title">Upcoming Tasks Settings</string>
+    <string name="dashclock_settings_lists">To-do lists</string>
+    <string name="dashclock_settings_all_lists">All lists</string>
+    <string name="dashclock_settings_hide_empty">Hide when empty</string>
+    <string name="dashclock_settings_hide_empty_desc">Only show the extension when there are upcoming tasks</string>
+    <string name="dashclock_settings_include_no_due">Include tasks without due dates</string>
+    <string name="dashclock_settings_include_no_due_desc">Show uncompleted tasks even if they have no deadline set</string>
+    <string name="dashclock_settings_show_list_name">Show list name</string>
+    <string name="dashclock_settings_show_list_name_desc">Display the list name alongside tasks</string>
+    <string name="dashclock_settings_max_items">Maximum tasks to show</string>
+    <string name="dashclock_settings_days_before">Show before deadline</string>
+    <string name="dashclock_settings_days_before_desc">Only show tasks once their deadline is this close. Overdue tasks are always shown.</string>
+    <string name="dashclock_settings_days_any">Any time</string>
+    <string name="dashclock_settings_days_same_day">On the due day</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d day before</item>
+        <item quantity="other">%d days before</item>
+    </plurals>
 </resources>

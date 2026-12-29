@@ -20,7 +20,7 @@ android {
         applicationId = "com.baer.hado"
         minSdk = 33
         targetSdk = 36
-        versionCode = 23
+        versionCode = 27
         versionName = "1.4.0"
 
         manifestPlaceholders["appAuthRedirectScheme"] = "hado"
@@ -37,7 +37,8 @@ android {
             } else {
                 val storePath = localProperties.getProperty("RELEASE_STORE_FILE", "")
                 if (storePath.isNotEmpty()) {
-                    storeFile = file(storePath)
+                    val resolved = rootProject.file(storePath).takeIf { it.exists() } ?: file(storePath)
+                    storeFile = resolved
                     storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD", "")
                     keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS", "")
                     keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD", "")
@@ -55,8 +56,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             val releaseSigningConfig = signingConfigs.getByName("release")
-            if (releaseSigningConfig.storeFile?.exists() == true) {
-                signingConfig = releaseSigningConfig
+            signingConfig = if (releaseSigningConfig.storeFile?.exists() == true) {
+                releaseSigningConfig
+            } else {
+                signingConfigs.getByName("debug")
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -162,4 +165,7 @@ dependencies {
     implementation(libs.markwon.core)
     implementation(libs.markwon.strikethrough)
     implementation(libs.markwon.tables)
+
+    // DashClock / Chronus extension API
+    implementation(libs.dashclock.api)
 }

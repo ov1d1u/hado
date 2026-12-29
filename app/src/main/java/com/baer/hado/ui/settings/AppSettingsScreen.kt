@@ -334,6 +334,28 @@ fun AppSettingsScreen(
                 )
             }
 
+            SettingsSection(title = stringResource(R.string.section_dashclock)) {
+                SettingsItem(
+                    headline = stringResource(R.string.dashclock_settings_title),
+                    supporting = stringResource(R.string.settings_dashclock_supporting),
+                    onClick = {
+                        context.startActivity(
+                            Intent(
+                                context,
+                                com.baer.hado.dashclock.DashClockSettingsActivity::class.java
+                            )
+                        )
+                    },
+                    leadingContent = {
+                        Icon(
+                            Icons.Default.CheckBox,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+            }
+
             SettingsSection(title = stringResource(R.string.section_notifications)) {
                 SettingsToggleItem(
                     headline = stringResource(R.string.settings_overdue_notifications),
