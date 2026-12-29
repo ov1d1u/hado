@@ -262,4 +262,34 @@
     <string name="cd_show_list_in_app">Deze lijst in de app tonen</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Voegt taken en herinneringen toe aan de to-do-lijsten in HA Tasks.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Kies welke taken de extensie toont</string>
+    <string name="dashclock_extension_title">Aankomende taken</string>
+    <string name="dashclock_extension_description">Toont aankomende onvoltooide taken uit je to-do-lijsten.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d aankomende taak</item>
+        <item quantity="other">%1$d aankomende taken</item>
+    </plurals>
+    <string name="dashclock_all_done">Alle taken voltooid</string>
+    <string name="dashclock_more_tasks">+%1$d meer</string>
+    <string name="dashclock_settings_title">Instellingen voor aankomende taken</string>
+    <string name="dashclock_settings_lists">To-do-lijsten</string>
+    <string name="dashclock_settings_all_lists">Alle lijsten</string>
+    <string name="dashclock_settings_hide_empty">Verbergen indien leeg</string>
+    <string name="dashclock_settings_hide_empty_desc">De extensie alleen tonen als er aankomende taken zijn</string>
+    <string name="dashclock_settings_include_no_due">Taken zonder einddatum opnemen</string>
+    <string name="dashclock_settings_include_no_due_desc">Onvoltooide taken ook tonen als er geen einddatum is ingesteld</string>
+    <string name="dashclock_settings_show_list_name">Lijstnaam tonen</string>
+    <string name="dashclock_settings_show_list_name_desc">De lijstnaam bij de taken tonen</string>
+    <string name="dashclock_settings_max_items">Maximaal aantal taken</string>
+    <string name="dashclock_settings_days_before">Tonen vóór einddatum</string>
+    <string name="dashclock_settings_days_before_desc">Taken pas tonen als de einddatum zo dichtbij is. Achterstallige taken worden altijd getoond.</string>
+    <string name="dashclock_settings_days_any">Altijd</string>
+    <string name="dashclock_settings_days_same_day">Op de einddatum</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d dag ervoor</item>
+        <item quantity="other">%d dagen ervoor</item>
+    </plurals>
 </resources>

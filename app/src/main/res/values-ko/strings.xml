@@ -263,4 +263,32 @@
     <string name="cd_show_list_in_app">이 목록을 앱에 표시</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">HA Tasks 할 일 목록에 작업과 알림을 추가합니다.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">확장 프로그램에 표시할 작업을 선택하세요</string>
+    <string name="dashclock_extension_title">예정된 작업</string>
+    <string name="dashclock_extension_description">할 일 목록에서 완료되지 않은 예정된 작업을 표시합니다.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="other">예정된 작업 %1$d개</item>
+    </plurals>
+    <string name="dashclock_all_done">모든 작업 완료</string>
+    <string name="dashclock_more_tasks">+%1$d개 더</string>
+    <string name="dashclock_settings_title">예정된 작업 설정</string>
+    <string name="dashclock_settings_lists">할 일 목록</string>
+    <string name="dashclock_settings_all_lists">모든 목록</string>
+    <string name="dashclock_settings_hide_empty">비어 있으면 숨기기</string>
+    <string name="dashclock_settings_hide_empty_desc">예정된 작업이 있을 때만 확장 프로그램 표시</string>
+    <string name="dashclock_settings_include_no_due">기한 없는 작업 포함</string>
+    <string name="dashclock_settings_include_no_due_desc">기한이 없는 미완료 작업도 표시</string>
+    <string name="dashclock_settings_show_list_name">목록 이름 표시</string>
+    <string name="dashclock_settings_show_list_name_desc">작업과 함께 목록 이름 표시</string>
+    <string name="dashclock_settings_max_items">표시할 최대 작업 수</string>
+    <string name="dashclock_settings_days_before">기한 전 표시 시점</string>
+    <string name="dashclock_settings_days_before_desc">기한이 이만큼 가까워진 작업만 표시합니다. 기한이 지난 작업은 항상 표시됩니다.</string>
+    <string name="dashclock_settings_days_any">항상</string>
+    <string name="dashclock_settings_days_same_day">기한 당일</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="other">%d일 전</item>
+    </plurals>
 </resources>

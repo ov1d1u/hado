@@ -264,4 +264,36 @@
     <string name="cd_show_list_in_app">Mostrar esta lista en la app</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Añade tareas y recordatorios a las listas de tareas de HA Tasks.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Elige qué tareas muestra la extensión</string>
+    <string name="dashclock_extension_title">Próximas tareas</string>
+    <string name="dashclock_extension_description">Muestra las próximas tareas sin completar de tus listas de tareas.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d próxima tarea</item>
+        <item quantity="many">%1$d de próximas tareas</item>
+        <item quantity="other">%1$d próximas tareas</item>
+    </plurals>
+    <string name="dashclock_all_done">Todas las tareas completadas</string>
+    <string name="dashclock_more_tasks">+%1$d más</string>
+    <string name="dashclock_settings_title">Ajustes de próximas tareas</string>
+    <string name="dashclock_settings_lists">Listas de tareas</string>
+    <string name="dashclock_settings_all_lists">Todas las listas</string>
+    <string name="dashclock_settings_hide_empty">Ocultar si está vacía</string>
+    <string name="dashclock_settings_hide_empty_desc">Mostrar la extensión solo cuando haya próximas tareas</string>
+    <string name="dashclock_settings_include_no_due">Incluir tareas sin fecha límite</string>
+    <string name="dashclock_settings_include_no_due_desc">Mostrar las tareas sin completar aunque no tengan fecha límite</string>
+    <string name="dashclock_settings_show_list_name">Mostrar el nombre de la lista</string>
+    <string name="dashclock_settings_show_list_name_desc">Mostrar el nombre de la lista junto a las tareas</string>
+    <string name="dashclock_settings_max_items">Número máximo de tareas</string>
+    <string name="dashclock_settings_days_before">Mostrar antes de la fecha límite</string>
+    <string name="dashclock_settings_days_before_desc">Mostrar las tareas solo cuando su fecha límite esté así de cerca. Las tareas vencidas se muestran siempre.</string>
+    <string name="dashclock_settings_days_any">En cualquier momento</string>
+    <string name="dashclock_settings_days_same_day">El día del vencimiento</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d día antes</item>
+        <item quantity="many">%d de días antes</item>
+        <item quantity="other">%d días antes</item>
+    </plurals>
 </resources>

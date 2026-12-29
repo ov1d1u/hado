@@ -266,4 +266,38 @@
     <string name="cd_show_list_in_app">Показывать этот список в приложении</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Добавляет задачи и напоминания в списки задач HA Tasks.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Выберите, какие задачи показывает расширение</string>
+    <string name="dashclock_extension_title">Предстоящие задачи</string>
+    <string name="dashclock_extension_description">Показывает предстоящие невыполненные задачи из ваших списков.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d предстоящая задача</item>
+        <item quantity="few">%1$d предстоящие задачи</item>
+        <item quantity="many">%1$d предстоящих задач</item>
+        <item quantity="other">%1$d предстоящей задачи</item>
+    </plurals>
+    <string name="dashclock_all_done">Все задачи выполнены</string>
+    <string name="dashclock_more_tasks">+%1$d ещё</string>
+    <string name="dashclock_settings_title">Настройки предстоящих задач</string>
+    <string name="dashclock_settings_lists">Списки задач</string>
+    <string name="dashclock_settings_all_lists">Все списки</string>
+    <string name="dashclock_settings_hide_empty">Скрывать, если пусто</string>
+    <string name="dashclock_settings_hide_empty_desc">Показывать расширение только при наличии предстоящих задач</string>
+    <string name="dashclock_settings_include_no_due">Включать задачи без срока</string>
+    <string name="dashclock_settings_include_no_due_desc">Показывать невыполненные задачи, даже если срок не задан</string>
+    <string name="dashclock_settings_show_list_name">Показывать название списка</string>
+    <string name="dashclock_settings_show_list_name_desc">Показывать название списка рядом с задачами</string>
+    <string name="dashclock_settings_max_items">Максимальное число задач</string>
+    <string name="dashclock_settings_days_before">Показывать до срока</string>
+    <string name="dashclock_settings_days_before_desc">Показывать задачи, только когда до срока осталось не больше указанного времени. Просроченные задачи показываются всегда.</string>
+    <string name="dashclock_settings_days_any">В любое время</string>
+    <string name="dashclock_settings_days_same_day">В день срока</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">за %d день</item>
+        <item quantity="few">за %d дня</item>
+        <item quantity="many">за %d дней</item>
+        <item quantity="other">за %d дня</item>
+    </plurals>
 </resources>

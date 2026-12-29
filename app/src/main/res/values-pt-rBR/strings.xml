@@ -264,4 +264,36 @@
     <string name="cd_show_list_in_app">Mostrar esta lista no app</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Adiciona tarefas e lembretes às listas de tarefas do HA Tasks.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Escolha quais tarefas a extensão mostra</string>
+    <string name="dashclock_extension_title">Próximas tarefas</string>
+    <string name="dashclock_extension_description">Exibe as próximas tarefas não concluídas das suas listas de tarefas.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d próxima tarefa</item>
+        <item quantity="many">%1$d de próximas tarefas</item>
+        <item quantity="other">%1$d próximas tarefas</item>
+    </plurals>
+    <string name="dashclock_all_done">Todas as tarefas concluídas</string>
+    <string name="dashclock_more_tasks">+%1$d mais</string>
+    <string name="dashclock_settings_title">Configurações de próximas tarefas</string>
+    <string name="dashclock_settings_lists">Listas de tarefas</string>
+    <string name="dashclock_settings_all_lists">Todas as listas</string>
+    <string name="dashclock_settings_hide_empty">Ocultar quando vazia</string>
+    <string name="dashclock_settings_hide_empty_desc">Mostrar a extensão somente quando houver próximas tarefas</string>
+    <string name="dashclock_settings_include_no_due">Incluir tarefas sem prazo</string>
+    <string name="dashclock_settings_include_no_due_desc">Mostrar tarefas não concluídas mesmo sem prazo definido</string>
+    <string name="dashclock_settings_show_list_name">Mostrar nome da lista</string>
+    <string name="dashclock_settings_show_list_name_desc">Exibir o nome da lista junto às tarefas</string>
+    <string name="dashclock_settings_max_items">Número máximo de tarefas</string>
+    <string name="dashclock_settings_days_before">Mostrar antes do prazo</string>
+    <string name="dashclock_settings_days_before_desc">Mostrar as tarefas somente quando o prazo estiver próximo assim. Tarefas atrasadas são sempre exibidas.</string>
+    <string name="dashclock_settings_days_any">A qualquer momento</string>
+    <string name="dashclock_settings_days_same_day">No dia do prazo</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d dia antes</item>
+        <item quantity="many">%d de dias antes</item>
+        <item quantity="other">%d dias antes</item>
+    </plurals>
 </resources>

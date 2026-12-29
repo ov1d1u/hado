@@ -261,4 +261,32 @@
     <string name="cd_show_list_in_app">在应用中显示此列表</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">在 HA Tasks 的待办列表中添加任务和提醒。</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">选择扩展显示哪些任务</string>
+    <string name="dashclock_extension_title">即将到期的任务</string>
+    <string name="dashclock_extension_description">显示待办列表中即将到期的未完成任务。</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="other">%1$d 个即将到期的任务</item>
+    </plurals>
+    <string name="dashclock_all_done">所有任务均已完成</string>
+    <string name="dashclock_more_tasks">还有 %1$d 个</string>
+    <string name="dashclock_settings_title">即将到期的任务设置</string>
+    <string name="dashclock_settings_lists">待办列表</string>
+    <string name="dashclock_settings_all_lists">所有列表</string>
+    <string name="dashclock_settings_hide_empty">为空时隐藏</string>
+    <string name="dashclock_settings_hide_empty_desc">仅在有即将到期的任务时显示扩展</string>
+    <string name="dashclock_settings_include_no_due">包含没有截止日期的任务</string>
+    <string name="dashclock_settings_include_no_due_desc">即使未设置截止日期，也显示未完成的任务</string>
+    <string name="dashclock_settings_show_list_name">显示列表名称</string>
+    <string name="dashclock_settings_show_list_name_desc">在任务旁显示列表名称</string>
+    <string name="dashclock_settings_max_items">最多显示的任务数</string>
+    <string name="dashclock_settings_days_before">在截止前显示</string>
+    <string name="dashclock_settings_days_before_desc">仅在临近截止日期达到此范围时显示任务。逾期任务始终显示。</string>
+    <string name="dashclock_settings_days_any">任何时间</string>
+    <string name="dashclock_settings_days_same_day">截止当天</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="other">提前 %d 天</item>
+    </plurals>
 </resources>

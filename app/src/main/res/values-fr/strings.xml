@@ -264,4 +264,36 @@
     <string name="cd_show_list_in_app">Afficher cette liste dans l’app</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">Ajoute des tâches et des rappels aux listes de tâches de HA Tasks.</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">Choisissez les tâches affichées par l\'extension</string>
+    <string name="dashclock_extension_title">Tâches à venir</string>
+    <string name="dashclock_extension_description">Affiche les tâches à venir non terminées de vos listes de tâches.</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="one">%1$d tâche à venir</item>
+        <item quantity="many">%1$d de tâches à venir</item>
+        <item quantity="other">%1$d tâches à venir</item>
+    </plurals>
+    <string name="dashclock_all_done">Toutes les tâches sont terminées</string>
+    <string name="dashclock_more_tasks">+%1$d de plus</string>
+    <string name="dashclock_settings_title">Paramètres des tâches à venir</string>
+    <string name="dashclock_settings_lists">Listes de tâches</string>
+    <string name="dashclock_settings_all_lists">Toutes les listes</string>
+    <string name="dashclock_settings_hide_empty">Masquer si vide</string>
+    <string name="dashclock_settings_hide_empty_desc">Afficher l\'extension uniquement s\'il y a des tâches à venir</string>
+    <string name="dashclock_settings_include_no_due">Inclure les tâches sans échéance</string>
+    <string name="dashclock_settings_include_no_due_desc">Afficher les tâches non terminées même sans date d\'échéance</string>
+    <string name="dashclock_settings_show_list_name">Afficher le nom de la liste</string>
+    <string name="dashclock_settings_show_list_name_desc">Afficher le nom de la liste à côté des tâches</string>
+    <string name="dashclock_settings_max_items">Nombre maximal de tâches</string>
+    <string name="dashclock_settings_days_before">Afficher avant l\'échéance</string>
+    <string name="dashclock_settings_days_before_desc">N\'afficher les tâches que lorsque leur échéance est aussi proche. Les tâches en retard sont toujours affichées.</string>
+    <string name="dashclock_settings_days_any">À tout moment</string>
+    <string name="dashclock_settings_days_same_day">Le jour de l\'échéance</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="one">%d jour avant</item>
+        <item quantity="many">%d de jours avant</item>
+        <item quantity="other">%d jours avant</item>
+    </plurals>
 </resources>

@@ -263,4 +263,32 @@
     <string name="cd_show_list_in_app">このリストをアプリに表示</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->
     <string name="appfunctions_display_description">HA Tasks の To-Do リストにタスクやリマインダーを追加します。</string>
+
+    <!-- DashClock / Chronus Extension -->
+    <string name="section_dashclock">DashClock / Chronus</string>
+    <string name="settings_dashclock_supporting">拡張機能に表示するタスクを選択します</string>
+    <string name="dashclock_extension_title">今後のタスク</string>
+    <string name="dashclock_extension_description">ToDoリストの今後の未完了タスクを表示します。</string>
+    <plurals name="dashclock_upcoming_tasks_title">
+        <item quantity="other">今後のタスク %1$d 件</item>
+    </plurals>
+    <string name="dashclock_all_done">すべてのタスクが完了しました</string>
+    <string name="dashclock_more_tasks">さらに %1$d 件</string>
+    <string name="dashclock_settings_title">今後のタスクの設定</string>
+    <string name="dashclock_settings_lists">ToDoリスト</string>
+    <string name="dashclock_settings_all_lists">すべてのリスト</string>
+    <string name="dashclock_settings_hide_empty">空のときは非表示</string>
+    <string name="dashclock_settings_hide_empty_desc">今後のタスクがある場合のみ拡張機能を表示します</string>
+    <string name="dashclock_settings_include_no_due">期限のないタスクを含める</string>
+    <string name="dashclock_settings_include_no_due_desc">期限が設定されていない未完了タスクも表示します</string>
+    <string name="dashclock_settings_show_list_name">リスト名を表示</string>
+    <string name="dashclock_settings_show_list_name_desc">タスクと一緒にリスト名を表示します</string>
+    <string name="dashclock_settings_max_items">表示するタスクの最大数</string>
+    <string name="dashclock_settings_days_before">期限前の表示時期</string>
+    <string name="dashclock_settings_days_before_desc">期限がこの範囲まで近づいたタスクのみ表示します。期限切れのタスクは常に表示されます。</string>
+    <string name="dashclock_settings_days_any">常に表示</string>
+    <string name="dashclock_settings_days_same_day">期限当日</string>
+    <plurals name="dashclock_settings_days_before">
+        <item quantity="other">%d 日前</item>
+    </plurals>
 </resources>
