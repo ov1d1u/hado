@@ -26,6 +26,7 @@
     <string name="home_no_items">아직 항목이 없습니다.\n+를 눌러 추가하세요!</string>
     <string name="home_no_lists_local">아직 목록이 없습니다.\n상단 바의 +를 눌러 만드세요!</string>
     <string name="home_no_lists_ha">할 일 목록을 찾을 수 없습니다.\nHome Assistant에서 먼저 할 일 목록을 만드세요.</string>
+    <string name="home_all_lists_hidden">모든 목록이 숨겨져 있습니다.\n설정의 목록에서 다시 표시할 수 있습니다.</string>
     <string name="label_todo_list">할 일 목록</string>
     <string name="home_choose_list">목록 선택</string>
     <string name="home_local_mode_support">이 기기에 저장됨</string>
@@ -63,6 +64,9 @@
     <string name="cd_new_list">새 목록</string>
     <string name="cd_more_options">추가 옵션</string>
     <string name="cd_refresh">새로고침</string>
+    <string name="cd_previous_list">이전 목록</string>
+    <string name="cd_next_list">다음 목록</string>
+    <string name="cd_show_list">%1$s 표시</string>
     <string name="cd_settings">설정</string>
     <string name="cd_add_item">항목 추가</string>
     <string name="cd_delete_list">목록 삭제</string>
@@ -93,6 +97,10 @@
     <string name="section_refresh_interval">새로고침 간격</string>
     <string name="refresh_description">위젯이 Home Assistant에서 새 데이터를 가져오는 빈도</string>
     <string name="section_list_icons">목록 아이콘</string>
+    <string name="section_lists">목록</string>
+    <string name="cd_reorder_list">드래그하여 순서 변경</string>
+    <string name="cd_move_list_up">위로 이동</string>
+    <string name="cd_move_list_down">아래로 이동</string>
     <string name="section_language">언어</string>
     <string name="label_app_language">앱 언어</string>
     <string name="settings_language_supporting">앱 언어를 즉시 변경합니다.</string>
@@ -116,6 +124,9 @@
     <string name="section_appearance">모양</string>
     <string name="settings_show_title">위젯 제목 표시</string>
     <string name="settings_show_title_desc">HA Tasks 아이콘 및 제목 표시줄 표시</string>
+    <string name="settings_corner_refresh">모서리 새로고침 버튼</string>
+    <string name="settings_corner_refresh_desc">오른쪽 아래 모서리에 작은 새로고침 버튼 표시</string>
+    <string name="settings_corner_refresh_disabled">위젯 제목을 숨긴 경우에만</string>
     <string name="settings_hide_single_list_name">목록 이름 숨기기</string>
     <string name="settings_hide_single_list_name_desc">위젯에 목록이 하나만 표시될 때 목록 머리글 숨기기</string>
     <string name="settings_hide_single_list_name_disabled">위젯에 목록이 하나일 때만</string>
@@ -135,6 +146,9 @@
     <string name="section_layout">레이아웃</string>
     <string name="settings_compact_mode">컴팩트 모드</string>
     <string name="settings_compact_desc">작은 위젯을 위한 패딩 축소</string>
+    <string name="settings_carousel">캐러셀</string>
+    <string name="settings_carousel_desc">목록을 하나씩 표시하고 화살표나 점으로 전환합니다</string>
+    <string name="settings_carousel_disabled">위젯에 목록이 둘 이상일 때만</string>
 
     <!-- List Editor -->
     <string name="label_title_field">제목</string>
@@ -245,7 +259,6 @@
     <string name="widget_server_removed">서버가 삭제되었습니다. 위젯 설정에서 서버를 선택하세요.</string>
 
     <!-- Lists shown in the app -->
-    <string name="home_all_lists_hidden">모든 목록이 숨겨져 있습니다.\n설정 > 목록 아이콘에서 목록을 선택하세요.</string>
     <string name="settings_list_visibility_hint">체크를 해제하면 해당 목록이 앱에서 숨겨집니다.</string>
     <string name="cd_show_list_in_app">이 목록을 앱에 표시</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->

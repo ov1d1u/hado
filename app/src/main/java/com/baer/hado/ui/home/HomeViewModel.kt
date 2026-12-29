@@ -16,6 +16,7 @@ import com.baer.hado.data.repository.TodoRepository
 import com.baer.hado.data.sync.TodoSyncManager
 import com.baer.hado.notifications.OverdueNotificationScheduler
 import com.baer.hado.ui.navigation.Routes
+import com.baer.hado.widget.TodoWidgetWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -80,23 +81,24 @@ class HomeViewModel @Inject constructor(
         val item = current.removeAt(fromIndex)
         current.add(toIndex, item)
         _uiState.value = _uiState.value.copy(todoLists = current)
-        // Only the shown lists can be dragged; keep the hidden ones in the saved order.
-        val shownOrder = current.map { it.entityId }
-        val saved = AppPreferencesManager.loadListOrder(appContext, scopeAccountId)
-        AppPreferencesManager.saveListOrder(appContext, scopeAccountId, shownOrder + saved.filterNot { it in shownOrder })
+        // Shown lists fill the shown slots in the new order; hidden lists keep their saved slots.
+        val shownIds = current.mapTo(HashSet()) { it.entityId }
+        val next = current.iterator()
+        allTodoLists = allTodoLists.map { if (it.entityId in shownIds && next.hasNext()) next.next() else it }
+        AppPreferencesManager.saveListOrder(appContext, scopeAccountId, allTodoLists.map { it.entityId })
     }
 
     private fun applyVisibility(lists: List<HaState>): List<HaState> {
         val hidden = AppPreferencesManager.loadHiddenLists(appContext, scopeAccountId)
-        if (hidden.isEmpty()) return lists
-        return lists.filterNot { it.entityId in hidden }
+        return lists.filter { it.entityId !in hidden || it.entityId == deepLinkedListId }
     }
 
     /** Re-applies the settings filter to the lists already fetched, e.g. on return from settings. */
     fun refreshVisibleLists() {
-        val all = allTodoLists
-        if (all.isEmpty()) return
-        val shown = applyVisibility(applyOrder(all))
+        if (allTodoLists.isEmpty()) return
+        val all = applyOrder(allTodoLists)
+        allTodoLists = all
+        val shown = applyVisibility(all)
         if (shown.map { it.entityId } == _uiState.value.todoLists.map { it.entityId }) return
         publishLists(all, shown)
     }
@@ -150,6 +152,9 @@ class HomeViewModel @Inject constructor(
     /** List asked for by a deep link; applied as soon as it is known to exist, then cleared. */
     private var requestedListId: String? = savedStateHandle[Routes.ARG_LIST]
 
+    /** A deep link opened this list; it stays in the tabs while this Home is open, even if hidden. */
+    private var deepLinkedListId: String? = null
+
     init {
         _uiState.value = _uiState.value.copy(isLocalMode = tokenManager.isDemoMode)
         refreshServers()
@@ -163,14 +168,8 @@ class HomeViewModel @Inject constructor(
         if (cachedLists.isEmpty()) return
         val ordered = applyOrder(cachedLists)
         val requested = requestedListId?.takeIf { id -> ordered.any { it.entityId == id } }
-        val visible = applyVisibility(ordered)
-        val shown = if (requested != null && visible.none { it.entityId == requested }) {
-            val visibleIds = visible.mapTo(mutableSetOf()) { it.entityId }
-            ordered.filter { it.entityId == requested || it.entityId in visibleIds }
-        } else {
-            visible
-        }
-        publishLists(all = ordered, shown = shown, preferredId = requested, fetchSelected = false)
+        if (requested != null) deepLinkedListId = requested
+        publishLists(all = ordered, shown = applyVisibility(ordered), preferredId = requested, fetchSelected = false)
     }
 
     private fun observeCacheUpdates() {
@@ -216,16 +215,8 @@ class HomeViewModel @Inject constructor(
                     val ordered = applyOrder(lists)
                     val requested = requestedListId?.takeIf { id -> ordered.any { it.entityId == id } }
                     requestedListId = null
-                    val visible = applyVisibility(ordered)
-                    // A deep link to a hidden list wins for this session, without touching settings.
-                    val shown = if (requested != null && visible.none { it.entityId == requested }) {
-                        val visibleIds = visible.mapTo(mutableSetOf()) { it.entityId }
-                        ordered.filter { it.entityId == requested || it.entityId in visibleIds }
-                    } else {
-                        visible
-                    }
-
-                    publishLists(all = ordered, shown = shown, preferredId = requested)
+                    if (requested != null) deepLinkedListId = requested
+                    publishLists(all = ordered, shown = applyVisibility(ordered), preferredId = requested)
                 },
                 onFailure = { e ->
                     if (e.message?.contains("401") == true) {
@@ -352,19 +343,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun addItem(summary: String) {
-        val entityId = _uiState.value.selectedListId ?: return
-        val position = AppPreferencesManager.loadAddItemPosition(appContext)
-        viewModelScope.launch {
-            todoRepository.addItem(entityId, summary, position = position).fold(
-                onSuccess = { loadItems(entityId, force = true) },
-                onFailure = { e ->
-                    _uiState.value = _uiState.value.copy(error = e.message)
-                }
-            )
-        }
-    }
-
     /**
      * Reflects an item added in QuickAddActivity immediately into the ViewModel state
      * and triggers a background sync.
@@ -378,33 +356,10 @@ class HomeViewModel @Inject constructor(
         TodoSyncManager.triggerSync(appContext, scopeAccountId)
     }
 
-    fun toggleItem(item: TodoItem) {
-        val entityId = _uiState.value.selectedListId ?: return
-        viewModelScope.launch {
-            todoRepository.updateItemStatus(entityId, item.uid, !item.isCompleted).fold(
-                onSuccess = { loadItems(entityId, force = true) },
-                onFailure = { e ->
-                    _uiState.value = _uiState.value.copy(error = e.message)
-                }
-            )
-        }
-    }
-
-    fun removeItem(item: TodoItem) {
-        val entityId = _uiState.value.selectedListId ?: return
-        viewModelScope.launch {
-            todoRepository.removeItem(entityId, item.uid).fold(
-                onSuccess = { loadItems(entityId, force = true) },
-                onFailure = { e ->
-                    _uiState.value = _uiState.value.copy(error = e.message)
-                }
-            )
-        }
-    }
-
     fun createList(name: String) {
         viewModelScope.launch {
             val newList = todoRepository.createList(name)
+            TodoWidgetWorker.enqueueOneTime(appContext)
             loadTodoLists()
             selectList(newList.entityId)
         }
@@ -413,6 +368,7 @@ class HomeViewModel @Inject constructor(
     fun deleteList(entityId: String) {
         viewModelScope.launch {
             todoRepository.deleteList(entityId)
+            TodoWidgetWorker.enqueueOneTime(appContext)
             _uiState.value = _uiState.value.copy(selectedListId = null)
             loadTodoLists()
         }

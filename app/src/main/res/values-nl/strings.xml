@@ -26,6 +26,7 @@
     <string name="home_no_items">Nog geen items.\nTik op + om er een toe te voegen!</string>
     <string name="home_no_lists_local">Nog geen lijsten.\nTik op + in de bovenste balk om er een aan te maken!</string>
     <string name="home_no_lists_ha">Geen takenlijsten gevonden.\nMaak eerst een takenlijst aan in Home Assistant.</string>
+    <string name="home_all_lists_hidden">Alle lijsten zijn verborgen.\nToon ze weer via Instellingen, onder Lijsten.</string>
     <string name="label_todo_list">Takenlijst</string>
     <string name="home_choose_list">Kies een lijst</string>
     <string name="home_local_mode_support">Op dit apparaat opgeslagen</string>
@@ -63,6 +64,9 @@
     <string name="cd_new_list">Nieuwe lijst</string>
     <string name="cd_more_options">Meer opties</string>
     <string name="cd_refresh">Vernieuwen</string>
+    <string name="cd_previous_list">Vorige lijst</string>
+    <string name="cd_next_list">Volgende lijst</string>
+    <string name="cd_show_list">%1$s tonen</string>
     <string name="cd_settings">Instellingen</string>
     <string name="cd_add_item">Item toevoegen</string>
     <string name="cd_delete_list">Lijst verwijderen</string>
@@ -93,6 +97,10 @@
     <string name="section_refresh_interval">Vernieuwingsinterval</string>
     <string name="refresh_description">Hoe vaak de widget nieuwe gegevens ophaalt van Home Assistant</string>
     <string name="section_list_icons">Lijstpictogrammen</string>
+    <string name="section_lists">Lijsten</string>
+    <string name="cd_reorder_list">Sleep om te herschikken</string>
+    <string name="cd_move_list_up">Omhoog verplaatsen</string>
+    <string name="cd_move_list_down">Omlaag verplaatsen</string>
     <string name="section_language">Taal</string>
     <string name="label_app_language">App-taal</string>
     <string name="settings_language_supporting">Wijzig direct de taal van de app.</string>
@@ -114,6 +122,9 @@
     <string name="settings_auto_focus_on_open_desc">Automatisch het nieuwe-itemveld focussen bij het openen van een lijst</string>    <string name="section_appearance">Uiterlijk</string>
     <string name="settings_show_title">Widgettitel tonen</string>
     <string name="settings_show_title_desc">HA Tasks-pictogram en titelbalk weergeven</string>
+    <string name="settings_corner_refresh">Vernieuwknop in de hoek</string>
+    <string name="settings_corner_refresh_desc">Toon een kleine vernieuwknop in de rechteronderhoek</string>
+    <string name="settings_corner_refresh_disabled">Alleen als de widgettitel verborgen is</string>
     <string name="settings_hide_single_list_name">Lijstnaam verbergen</string>
     <string name="settings_hide_single_list_name_desc">Lijstkop verbergen als de widget maar één lijst toont</string>
     <string name="settings_hide_single_list_name_disabled">Alleen als de widget één lijst toont</string>
@@ -133,6 +144,9 @@
     <string name="section_layout">Indeling</string>
     <string name="settings_compact_mode">Compacte modus</string>
     <string name="settings_compact_desc">Minder ruimte voor kleinere widgets</string>
+    <string name="settings_carousel">Carrousel</string>
+    <string name="settings_carousel_desc">Toon één lijst tegelijk en wissel met pijlen of stippen</string>
+    <string name="settings_carousel_disabled">Alleen als de widget meer dan één lijst toont</string>
 
     <!-- List Editor -->
     <string name="label_title_field">Titel</string>
@@ -244,7 +258,6 @@
     <string name="widget_server_removed">Server verwijderd. Kies een server in de widgetinstellingen.</string>
 
     <!-- Lists shown in the app -->
-    <string name="home_all_lists_hidden">Alle lijsten zijn verborgen.\nVink een lijst aan bij Instellingen > Lijstpictogrammen.</string>
     <string name="settings_list_visibility_hint">Vink een lijst uit om deze in de app te verbergen.</string>
     <string name="cd_show_list_in_app">Deze lijst in de app tonen</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->

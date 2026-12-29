@@ -8,7 +8,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Choose which to-do lists appear in the app: untick a list in Settings > List Icons (per server; the widget keeps its own list selection)
 - Gemini and other assistants can add tasks to your lists on Android 16 and newer: ask to add a task, optionally naming the list, due date and time
 - HA Tasks now implements the standard `tasks.createTask` AppFunctions schema, so assistants can recognise it as a task and reminder tool
 
@@ -16,6 +15,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In the app, add items with the floating + button instead of the inline "List item" field; it opens the same quick add card the widget uses
 - The quick add card now has a Save button and closes once the item is added, instead of the send icon that kept it open for the next item
 - The quick add card now offers one "Date and time" button instead of Today, Tomorrow and Date: pick a date, then a time when the list supports due times (skip the time for a date-only due)
+
+## [1.4.2] - 2026-12-28
+
+### Added
+- Carousel for widgets with several lists: one list at a time, switch with arrows or dots (Widget settings > Layout) (thanks @heit88)
+- Corner refresh button for widgets without a title bar (Widget settings > Appearance) (thanks @heit88)
+
+### Fixed
+- The app no longer freezes when you scroll while the widget is updating
+- Location reminder blueprint: tapping the notification opens the list in HA Tasks; re-import the blueprint to get it (thanks @chelming)
+- Widget items no longer stay locked if Android ends the app while a tick is sent
+- Location reminder blueprint: a selected Home zone now also works when your Home Assistant location has another name
+- The widget no longer falls back to an older state when two updates overlap
+- "Hide list name" in the widget settings can be changed while Home Assistant is unreachable
+- Settings: lists can be moved with TalkBack, and the page scrolls while you drag a list
+- Home says so when all lists are hidden, instead of telling you to create one
+
+### Changed
+- Settings section "List Icons" is now called "Lists"
+- Fewer background refreshes: a change in the app only refreshes the widgets of that server
+
+## [1.4.1] - 2026-11-20
+
+### Fixed
+- The widget updates right away again: changes made in the app now show on the widget, and ticking an item on the widget redraws it even when the system holds back background work (reported on HyperOS)
+- Hiding or showing a list in Settings no longer switches the home screen to the neighbouring list
+
+### Added
+- Choose which lists appear on this phone: untick a list in Settings > Lists. Hidden lists are kept per server and drop out of the home screen tabs; a `hado://list/<entity_id>` link still opens them, and widgets keep their own list selection (thanks @chelming)
+- Reorder lists with the drag handle in Settings > Lists; the order is shared with the home screen tabs (thanks @chelming)
+- Home Assistant blueprint that notifies you when you arrive at a zone with open items on a matching list; tapping the notification opens the list in HA Tasks. Import it from the README (thanks @chelming)
 
 ## [1.4.0] - 2026-10-16
 

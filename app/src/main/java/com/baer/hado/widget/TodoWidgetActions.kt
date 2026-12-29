@@ -192,16 +192,13 @@ class ToggleItemAction : ActionCallback {
     ) {
         val gson = Gson()
         val listType = object : TypeToken<List<WidgetListData>>() {}.type
-        val pendingType = object : TypeToken<List<String>>() {}.type
         val widgetManager = GlanceAppWidgetManager(context)
         val pendingKey = pendingToggleKey(entityId, itemUid)
 
         widgetManager.getGlanceIds(TodoWidget::class.java).forEach { widgetId ->
             // Same entity id on another server is a different list.
-            val widgetAccountId = WidgetSettingsManager.accountIdFor(
-                context, widgetManager.getAppWidgetId(widgetId), tokenManager
-            )
-            if (widgetAccountId != accountId) return@forEach
+            val settings = WidgetSettingsManager.load(context, widgetManager.getAppWidgetId(widgetId))
+            if (tokenManager.resolveWidgetAccountId(settings.accountId) != accountId) return@forEach
             updateAppWidgetState(context, widgetId) { prefs ->
                 val listsJson = prefs[TodoWidgetKeys.ALL_LISTS_KEY] ?: "[]"
                 if (status != null) {
@@ -215,14 +212,15 @@ class ToggleItemAction : ActionCallback {
                 }
 
                 if (pending != null) {
-                    val pendingJson = prefs[TodoWidgetKeys.PENDING_TOGGLE_IDS_KEY] ?: "[]"
-                    val pendingIds = gson.fromJson<List<String>>(pendingJson, pendingType).toMutableSet()
-                    if (pending) pendingIds += pendingKey else pendingIds -= pendingKey
-                    prefs[TodoWidgetKeys.PENDING_TOGGLE_IDS_KEY] = gson.toJson(pendingIds.toList())
+                    val pendingIds = TodoWidgetKeys.pendingToggleIds(prefs)
+                    TodoWidgetKeys.setPendingToggleIds(prefs, if (pending) pendingIds + pendingKey else pendingIds - pendingKey)
                 }
             }
 
-            TodoWidget().update(context, widgetId)
+            // Widgets that don't show this list look the same, so only their state changes.
+            if (settings.selectedListIds.isEmpty() || entityId in settings.selectedListIds) {
+                TodoWidget().publish(context, widgetId)
+            }
         }
     }
 
@@ -245,6 +243,25 @@ class RefreshAction : ActionCallback {
         parameters: ActionParameters
     ) {
         TodoWidgetWorker.enqueueOneTime(context)
+    }
+}
+
+/** Carousel widgets: remembers which list page is showing and redraws at once. */
+class SelectListAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters
+    ) {
+        val entityId = parameters[PARAM_ENTITY_ID] ?: return
+        updateAppWidgetState(context, glanceId) { prefs ->
+            prefs[TodoWidgetKeys.CURRENT_LIST_KEY] = entityId
+        }
+        TodoWidget().publish(context, glanceId)
+    }
+
+    companion object {
+        val PARAM_ENTITY_ID = ActionParameters.Key<String>("select_list_entity_id")
     }
 }
 

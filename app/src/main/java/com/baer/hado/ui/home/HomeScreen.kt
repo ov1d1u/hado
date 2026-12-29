@@ -106,6 +106,7 @@ import com.baer.hado.widget.TodoListEditor
 import com.baer.hado.widget.WidgetHttpClient
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun HomeScreen(
@@ -381,7 +382,10 @@ fun HomeScreen(
                     }
 
                     LaunchedEffect(pagerState, uiState.todoLists) {
+                        // On a list change the first value is the old page index, which now points at a
+                        // neighbour list (e.g. after hiding a list before the selected one); skip it.
                         snapshotFlow { pagerState.currentPage }
+                            .drop(1)
                             .collectLatest { page ->
                                 val pageList = uiState.todoLists.getOrNull(page) ?: return@collectLatest
                                 if (pageList.entityId != selectedListId) {

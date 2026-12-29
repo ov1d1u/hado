@@ -26,6 +26,7 @@
     <string name="home_no_items">まだアイテムがありません。\n+をタップして追加！</string>
     <string name="home_no_lists_local">まだリストがありません。\n上部バーの+をタップして作成！</string>
     <string name="home_no_lists_ha">ToDoリストが見つかりません。\nまずHome AssistantでToDoリストを作成してください。</string>
+    <string name="home_all_lists_hidden">すべてのリストが非表示です。\n設定の「リスト」で再表示できます。</string>
     <string name="label_todo_list">ToDoリスト</string>
     <string name="home_choose_list">リストを選択</string>
     <string name="home_local_mode_support">このデバイスに保存</string>
@@ -63,6 +64,9 @@
     <string name="cd_new_list">新しいリスト</string>
     <string name="cd_more_options">その他のオプション</string>
     <string name="cd_refresh">更新</string>
+    <string name="cd_previous_list">前のリスト</string>
+    <string name="cd_next_list">次のリスト</string>
+    <string name="cd_show_list">%1$s を表示</string>
     <string name="cd_settings">設定</string>
     <string name="cd_add_item">アイテムを追加</string>
     <string name="cd_delete_list">リストを削除</string>
@@ -93,6 +97,10 @@
     <string name="section_refresh_interval">更新間隔</string>
     <string name="refresh_description">ウィジェットがHome Assistantから新しいデータを取得する頻度</string>
     <string name="section_list_icons">リストアイコン</string>
+    <string name="section_lists">リスト</string>
+    <string name="cd_reorder_list">ドラッグして並べ替え</string>
+    <string name="cd_move_list_up">上へ移動</string>
+    <string name="cd_move_list_down">下へ移動</string>
     <string name="section_language">言語</string>
     <string name="label_app_language">アプリの言語</string>
     <string name="settings_language_supporting">アプリの言語をすぐに変更します。</string>
@@ -116,6 +124,9 @@
     <string name="section_appearance">外観</string>
     <string name="settings_show_title">ウィジェットタイトルを表示</string>
     <string name="settings_show_title_desc">HA Tasksアイコンとタイトルバーを表示</string>
+    <string name="settings_corner_refresh">角の更新ボタン</string>
+    <string name="settings_corner_refresh_desc">右下の角に小さな更新ボタンを表示</string>
+    <string name="settings_corner_refresh_disabled">ウィジェットタイトルを非表示にしている場合のみ</string>
     <string name="settings_hide_single_list_name">リスト名を非表示</string>
     <string name="settings_hide_single_list_name_desc">ウィジェットにリストが1つだけの場合、リストの見出しを非表示にします</string>
     <string name="settings_hide_single_list_name_disabled">ウィジェットにリストが1つの場合のみ</string>
@@ -135,6 +146,9 @@
     <string name="section_layout">レイアウト</string>
     <string name="settings_compact_mode">コンパクトモード</string>
     <string name="settings_compact_desc">小さいウィジェット用にパディングを削減</string>
+    <string name="settings_carousel">カルーセル</string>
+    <string name="settings_carousel_desc">リストを1つずつ表示し、矢印またはドットで切り替えます</string>
+    <string name="settings_carousel_disabled">ウィジェットに複数のリストが表示される場合のみ</string>
 
     <!-- List Editor -->
     <string name="label_title_field">タイトル</string>
@@ -245,7 +259,6 @@
     <string name="widget_server_removed">サーバーが削除されました。ウィジェット設定でサーバーを選んでください。</string>
 
     <!-- Lists shown in the app -->
-    <string name="home_all_lists_hidden">すべてのリストが非表示です。\n設定 > リストアイコン でリストにチェックを入れてください。</string>
     <string name="settings_list_visibility_hint">チェックを外すと、そのリストはアプリに表示されません。</string>
     <string name="cd_show_list_in_app">このリストをアプリに表示</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->

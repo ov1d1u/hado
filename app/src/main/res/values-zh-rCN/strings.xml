@@ -26,6 +26,7 @@
     <string name="home_no_items">还没有项目。\n点击 + 添加一个！</string>
     <string name="home_no_lists_local">还没有列表。\n点击顶部栏的 + 创建一个！</string>
     <string name="home_no_lists_ha">未找到待办列表。\n请先在 Home Assistant 中创建待办列表。</string>
+    <string name="home_all_lists_hidden">所有列表均已隐藏。\n可在设置的“列表”中重新显示。</string>
     <string name="label_todo_list">待办列表</string>
     <string name="home_choose_list">选择列表</string>
     <string name="home_local_mode_support">存储在此设备上</string>
@@ -63,6 +64,9 @@
     <string name="cd_new_list">新建列表</string>
     <string name="cd_more_options">更多选项</string>
     <string name="cd_refresh">刷新</string>
+    <string name="cd_previous_list">上一个列表</string>
+    <string name="cd_next_list">下一个列表</string>
+    <string name="cd_show_list">显示 %1$s</string>
     <string name="cd_settings">设置</string>
     <string name="cd_add_item">添加项目</string>
     <string name="cd_delete_list">删除列表</string>
@@ -93,6 +97,10 @@
     <string name="section_refresh_interval">刷新间隔</string>
     <string name="refresh_description">小组件从 Home Assistant 获取新数据的频率</string>
     <string name="section_list_icons">列表图标</string>
+    <string name="section_lists">列表</string>
+    <string name="cd_reorder_list">拖动以重新排序</string>
+    <string name="cd_move_list_up">上移</string>
+    <string name="cd_move_list_down">下移</string>
     <string name="section_language">语言</string>
     <string name="label_app_language">应用语言</string>
     <string name="settings_language_supporting">立即更改应用语言。</string>
@@ -114,6 +122,9 @@
     <string name="settings_auto_focus_on_open_desc">打开列表时自动聚焦新建项目输入框</string>    <string name="section_appearance">外观</string>
     <string name="settings_show_title">显示小组件标题</string>
     <string name="settings_show_title_desc">显示 HA Tasks 图标和标题栏</string>
+    <string name="settings_corner_refresh">角落刷新按钮</string>
+    <string name="settings_corner_refresh_desc">在右下角显示一个小的刷新按钮</string>
+    <string name="settings_corner_refresh_disabled">仅在隐藏小组件标题时可用</string>
     <string name="settings_hide_single_list_name">隐藏列表名称</string>
     <string name="settings_hide_single_list_name_desc">当小部件只显示一个列表时隐藏列表标题</string>
     <string name="settings_hide_single_list_name_disabled">仅当小部件显示一个列表时</string>
@@ -133,6 +144,9 @@
     <string name="section_layout">布局</string>
     <string name="settings_compact_mode">紧凑模式</string>
     <string name="settings_compact_desc">减少小组件的内边距</string>
+    <string name="settings_carousel">轮播</string>
+    <string name="settings_carousel_desc">一次显示一个列表，用箭头或圆点切换</string>
+    <string name="settings_carousel_disabled">仅当小组件显示多个列表时可用</string>
 
     <!-- List Editor -->
     <string name="label_title_field">标题</string>
@@ -243,7 +257,6 @@
     <string name="widget_server_removed">服务器已移除。请在小部件设置中选择服务器。</string>
 
     <!-- Lists shown in the app -->
-    <string name="home_all_lists_hidden">所有列表均已隐藏。\n请在“设置 > 列表图标”中勾选要显示的列表。</string>
     <string name="settings_list_visibility_hint">取消勾选可在应用中隐藏该列表。</string>
     <string name="cd_show_list_in_app">在应用中显示此列表</string>
     <!-- AppFunctions: shown to the user for HAdo's assistant actions -->

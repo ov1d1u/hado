@@ -20,8 +20,8 @@ android {
         applicationId = "com.baer.hado"
         minSdk = 33
         targetSdk = 36
-        versionCode = 27
-        versionName = "1.4.0"
+        versionCode = 28
+        versionName = "1.4.2"
 
         manifestPlaceholders["appAuthRedirectScheme"] = "hado"
     }
@@ -89,6 +89,8 @@ dependencies {
     // Compose BOM
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
+    // Newer than the BOM: runtime 1.6 deadlocks with Glance when the app scrolls during a widget update.
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)

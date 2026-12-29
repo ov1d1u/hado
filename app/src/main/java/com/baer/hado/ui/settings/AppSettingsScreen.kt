@@ -10,6 +10,8 @@ import android.os.LocaleList
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.MutatePriority
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -25,6 +27,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.DragIndicator
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
@@ -35,13 +38,24 @@ import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.zIndex
+import kotlin.math.abs
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -204,10 +218,20 @@ fun AppSettingsScreen(
             )
         }
     ) { padding ->
+        val scrollState = rememberScrollState()
+        val density = LocalDensity.current
+        var viewport by remember { mutableStateOf(0f..0f) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .onGloballyPositioned {
+                    val bounds = it.boundsInWindow()
+                    viewport = with(density) {
+                        (bounds.top + padding.calculateTopPadding().toPx())..
+                            (bounds.bottom - padding.calculateBottomPadding().toPx())
+                    }
+                }
+                .verticalScroll(scrollState)
                 .padding(padding)
                 .padding(horizontal = AppSpacing.screenHorizontal),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.sectionGap)
@@ -232,7 +256,7 @@ fun AppSettingsScreen(
             }
 
             if (isLoading) {
-                SettingsSection(title = stringResource(R.string.section_list_icons)) {
+                SettingsSection(title = stringResource(R.string.section_lists)) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -246,6 +270,8 @@ fun AppSettingsScreen(
                 AppListIconsSection(
                     availableLists = availableLists,
                     accountId = activeAccountId,
+                    scrollState = scrollState,
+                    viewport = { viewport },
                     hiddenListIds = hiddenListIds,
                     onShownChanged = { entityId, shown ->
                         val updated = if (shown) hiddenListIds - entityId else hiddenListIds + entityId
@@ -870,6 +896,9 @@ private fun AboutSection() {
 private fun AppListIconsSection(
     availableLists: List<Triple<String, String, String?>>,
     accountId: String?,
+    scrollState: ScrollState,
+    /** Visible part of the scrolling page, top to bottom in window pixels. */
+    viewport: () -> ClosedFloatingPointRange<Float>,
     hiddenListIds: Set<String>,
     onShownChanged: (entityId: String, shown: Boolean) -> Unit
 ) {
@@ -884,6 +913,58 @@ private fun AppListIconsSection(
     var iconDialogResolvedIcon by remember { mutableStateOf<ListIconManager.ResolvedIcon?>(null) }
     var iconVersion by remember { mutableIntStateOf(0) }
     val showInAppDescription = stringResource(R.string.cd_show_list_in_app)
+    var order by remember(accountId, availableLists) {
+        val saved = AppPreferencesManager.loadListOrder(context, accountId)
+        val index = saved.withIndex().associate { (i, id) -> id to i }
+        mutableStateOf(
+            availableLists.map { it.first }.sortedBy { index[it] ?: Int.MAX_VALUE }
+        )
+    }
+    var draggingId by remember { mutableStateOf<String?>(null) }
+    var dragOffset by remember { mutableFloatStateOf(0f) }
+    var dragPointerY by remember { mutableFloatStateOf(0f) }
+    val rowHeights = remember { mutableMapOf<String, Float>() }
+
+    fun moveList(from: Int, to: Int) {
+        order = order.toMutableList().apply { add(to, removeAt(from)) }
+    }
+
+    fun dragBy(entityId: String, delta: Float) {
+        dragOffset += delta
+        val from = order.indexOf(entityId)
+        val to = if (dragOffset > 0) from + 1 else from - 1
+        val h = order.getOrNull(to)?.let { rowHeights[it] }
+        if (h != null && abs(dragOffset) > h / 2) {
+            moveList(from, to)
+            dragOffset -= if (dragOffset > 0) h else -h
+        }
+    }
+
+    // Scrolls the page while a dragged row is held near its top or bottom edge.
+    val edge = with(LocalDensity.current) { 72.dp.toPx() }
+    val maxStep = with(LocalDensity.current) { 10.dp.toPx() }
+    LaunchedEffect(draggingId) {
+        val id = draggingId ?: return@LaunchedEffect
+        while (true) {
+            withFrameNanos { }
+            val visible = viewport()
+            val overshoot = when {
+                dragPointerY < visible.start + edge && id != order.first() -> dragPointerY - visible.start - edge
+                dragPointerY > visible.endInclusive - edge && id != order.last() -> dragPointerY - visible.endInclusive + edge
+                else -> 0f
+            }
+            if (overshoot != 0f) {
+                var scrolled = 0f
+                // A second finger on the page must not cancel this loop.
+                scrollState.scroll(MutatePriority.PreventUserInput) {
+                    scrolled = scrollBy((overshoot / edge).coerceIn(-1f, 1f) * maxStep)
+                }
+                dragBy(id, scrolled)
+            }
+        }
+    }
+
+    val listsById = remember(availableLists) { availableLists.associateBy { it.first } }
 
     LaunchedEffect(context) {
         syncAvailability = withContext(Dispatchers.IO) {
@@ -910,7 +991,7 @@ private fun AppListIconsSection(
         pendingImageEntityId = null
     }
 
-    SettingsSection(title = stringResource(R.string.section_list_icons)) {
+    SettingsSection(title = stringResource(R.string.section_lists)) {
         if (syncAvailability == ListIconHaSyncManager.SyncAvailability.REQUIRES_ADMIN) {
             Text(
                 text = stringResource(R.string.list_icon_sync_requires_admin),
@@ -927,14 +1008,70 @@ private fun AppListIconsSection(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
         )
 
-        availableLists.forEach { (entityId, name, haIcon) ->
+        order.forEach { entityId -> key(entityId) {
+          listsById[entityId]?.let { (_, name, haIcon) ->
             val resolved = remember(entityId, iconVersion) {
                 ListIconManager.resolveIcon(context, iconKey(entityId), haIcon)
+            }
+            val isDragging = draggingId == entityId
+            val index = order.indexOf(entityId)
+            val moveUp = stringResource(R.string.cd_move_list_up)
+            val moveDown = stringResource(R.string.cd_move_list_down)
+            var handle by remember { mutableStateOf<LayoutCoordinates?>(null) }
+
+            fun moveAction(label: String, to: Int) = CustomAccessibilityAction(label) {
+                moveList(index, to)
+                AppPreferencesManager.saveListOrder(context, accountId, order)
+                true
             }
 
             val isShown = entityId !in hiddenListIds
 
             SettingsItem(
+                modifier = Modifier
+                    .onGloballyPositioned { rowHeights[entityId] = it.size.height.toFloat() }
+                    .zIndex(if (isDragging) 1f else 0f)
+                    .graphicsLayer { translationY = if (isDragging) dragOffset else 0f }
+                    .semantics {
+                        customActions = listOfNotNull(
+                            if (index > 0) moveAction(moveUp, index - 1) else null,
+                            if (index < order.lastIndex) moveAction(moveDown, index + 1) else null
+                        )
+                    },
+                dragHandle = {
+                    Icon(
+                        imageVector = Icons.Default.DragIndicator,
+                        contentDescription = stringResource(R.string.cd_reorder_list),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .padding(end = 4.dp)
+                            .onGloballyPositioned { handle = it }
+                            .pointerInput(entityId) {
+                                detectDragGestures(
+                                    onDragStart = { start ->
+                                        handle?.let { dragPointerY = it.localToWindow(start).y }
+                                        dragOffset = 0f
+                                        draggingId = entityId
+                                    },
+                                    onDrag = { change, amount ->
+                                        change.consume()
+                                        dragPointerY += amount.y
+                                        dragBy(entityId, amount.y)
+                                    },
+                                    onDragEnd = {
+                                        draggingId = null
+                                        dragOffset = 0f
+                                        AppPreferencesManager.saveListOrder(context, accountId, order)
+                                    },
+                                    onDragCancel = {
+                                        draggingId = null
+                                        dragOffset = 0f
+                                        AppPreferencesManager.saveListOrder(context, accountId, order)
+                                    }
+                                )
+                            }
+                    )
+                },
                 headline = name,
                 supporting = stringResource(R.string.label_tap_to_change),
                 onClick = {
@@ -964,10 +1101,11 @@ private fun AppListIconsSection(
                 }
             )
 
-            if (entityId != availableLists.last().first) {
+            if (entityId != order.last()) {
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
             }
-        }
+          }
+        } }
     }
 
     if (iconDialogEntityId != null) {
@@ -1276,7 +1414,8 @@ private fun SettingsItem(
     onClick: (() -> Unit)? = null,
     leadingContent: (@Composable () -> Unit)? = null,
     /** Trailing control, e.g. a checkbox; it handles its own taps. */
-    trailingContent: (@Composable () -> Unit)? = null
+    trailingContent: (@Composable () -> Unit)? = null,
+    dragHandle: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = modifier
@@ -1292,6 +1431,8 @@ private fun SettingsItem(
             .padding(horizontal = 12.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        dragHandle?.invoke()
+
         Box(
             modifier = Modifier.size(32.dp),
             contentAlignment = Alignment.Center

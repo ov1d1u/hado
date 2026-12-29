@@ -126,12 +126,14 @@ private fun WidgetSettingsScreen(
     var compactMode by remember { mutableStateOf(existingSettings.compactMode) }
     var checkboxOnly by remember { mutableStateOf(existingSettings.checkboxOnly) }
     var showTitle by remember { mutableStateOf(existingSettings.showTitle) }
+    var showCornerRefresh by remember { mutableStateOf(existingSettings.showCornerRefresh) }
     var showListIcons by remember { mutableStateOf(existingSettings.showListIcons) }
     var autoFocusOnOpen by remember { mutableStateOf(existingSettings.autoFocusOnOpen) }
     var listOrder by remember { mutableStateOf(existingSettings.listOrder) }
     var customTitle by remember { mutableStateOf(existingSettings.customTitle) }
     var hideSingleListName by remember { mutableStateOf(existingSettings.hideSingleListName) }
     var showWidgetMic by remember { mutableStateOf(existingSettings.showWidgetMic) }
+    var carouselMode by remember { mutableStateOf(existingSettings.carouselMode) }
     var accountId by remember {
         mutableStateOf(
             // New widgets and widgets whose server was removed start on the app's active server.
@@ -151,13 +153,15 @@ private fun WidgetSettingsScreen(
         compactMode = compactMode,
         checkboxOnly = checkboxOnly,
         showTitle = showTitle,
+        showCornerRefresh = showCornerRefresh,
         showListIcons = showListIcons,
         autoFocusOnOpen = autoFocusOnOpen,
         listOrder = listOrder,
         customTitle = customTitle,
         accountId = accountId,
         hideSingleListName = hideSingleListName,
-        showWidgetMic = showWidgetMic
+        showWidgetMic = showWidgetMic,
+        carouselMode = carouselMode
     )
 
     // Back gesture/button saves settings instead of discarding
@@ -182,6 +186,14 @@ private fun WidgetSettingsScreen(
             fetched.sortedBy { orderMap[it.first] ?: Int.MAX_VALUE }
         }
         isLoading = false
+    }
+
+    // How many lists the widget will show: all of them unless a selection narrows it down.
+    // Null while that is unknown, because the lists are still loading or the server is unreachable.
+    val shownListCount = when {
+        availableLists.isEmpty() -> selectedListIds.size.takeIf { it > 0 }
+        selectedListIds.isEmpty() -> availableLists.size
+        else -> availableLists.count { it.first in selectedListIds }
     }
 
     Scaffold(
@@ -542,6 +554,41 @@ private fun WidgetSettingsScreen(
 
                 HorizontalDivider()
 
+                // The title bar carries its own refresh button, so the corner one only applies without it.
+                val cornerRefreshEnabled = !showTitle
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(enabled = cornerRefreshEnabled) { showCornerRefresh = !showCornerRefresh }
+                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_corner_refresh),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = if (cornerRefreshEnabled) Color.Unspecified
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                        Text(
+                            text = stringResource(
+                                if (cornerRefreshEnabled) R.string.settings_corner_refresh_desc
+                                else R.string.settings_corner_refresh_disabled
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = showCornerRefresh,
+                        onCheckedChange = { showCornerRefresh = it },
+                        enabled = cornerRefreshEnabled
+                    )
+                }
+
+                HorizontalDivider()
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -564,12 +611,7 @@ private fun WidgetSettingsScreen(
                 HorizontalDivider()
 
                 // Only takes effect when exactly one list is shown.
-                val shownListCount = if (selectedListIds.isEmpty()) {
-                    availableLists.size
-                } else {
-                    availableLists.count { it.first in selectedListIds }
-                }
-                val hideNameEnabled = shownListCount == 1
+                val hideNameEnabled = shownListCount == null || shownListCount == 1
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -657,6 +699,41 @@ private fun WidgetSettingsScreen(
 
             // --- Compact mode ---
             SettingsSection(title = stringResource(R.string.section_layout)) {
+                // Paging needs at least two lists to page between.
+                val carouselEnabled = shownListCount == null || shownListCount > 1
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(enabled = carouselEnabled) { carouselMode = !carouselMode }
+                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_carousel),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = if (carouselEnabled) Color.Unspecified
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                        Text(
+                            text = stringResource(
+                                if (carouselEnabled) R.string.settings_carousel_desc
+                                else R.string.settings_carousel_disabled
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = carouselMode,
+                        onCheckedChange = { carouselMode = it },
+                        enabled = carouselEnabled
+                    )
+                }
+
+                HorizontalDivider()
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

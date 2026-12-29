@@ -12,6 +12,7 @@ Privacy-first Android home screen widget for your Home Assistant to-do lists.
 
 - **Home screen widget**: view and manage your to-do lists directly from your home screen
 - **Multi-list support**: display multiple to-do lists in a single widget
+- **Carousel mode**: show one list at a time and page through them with arrows or dots
 - **Quick add**: add items from the widget or the full-screen editor
 - **Drag to reorder**: reorder items with drag handles (requires local_todo or similar)
 - **Due dates & times**: set due dates with overdue highlighting
@@ -44,6 +45,16 @@ cd hado
 ```
 
 The APK will be in `app/build/outputs/apk/debug/`.
+
+## Blueprints
+
+### To-do list reminder on arrival
+
+Notify when you arrive at a zone that has matching to-do lists with open items, and tap the notification to open the list in HA Tasks via the `hado://list/<entity_id>` deep link. Zones and lists can be matched by name or mapped explicitly (many zones to many lists). Needs HA Tasks 1.4.0+.
+
+In your own Companion app notifications, write the link as `deep-link://hado://list/<entity_id>` (in `clickAction` or a `URI` action). Without the `deep-link://` prefix the Companion app opens the link as a Home Assistant page instead of HA Tasks. If you imported the blueprint before this fix, re-import it.
+
+<a href="https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FIT-BAER%2Fhado%2Fblob%2Fmain%2Fdocs%2Fexamples%2Fblueprints%2Fhado_location_list_reminder.yaml"><img src="https://my.home-assistant.io/badges/blueprint_import.svg" alt="Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled." width="300"></a>
 
 ## Tech Stack
 
